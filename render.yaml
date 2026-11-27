@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: trexhub-dashboard
+    runtime: node
+    plan: starter
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OWNER_USERNAME
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: MAX_STORAGE_MB
+        value: "500"
+      - key: TREXHUB_API_URL
+        value: https://bloxfruit-boss-api-hi67.onrender.com
+      - key: TREXHUB_API_KEY
+        sync: false
+      - key: TREXHUB_API_KEY_HEADER
+        value: x-api-key
+    disk:
+      name: trexhub-data
+      mountPath: /var/data
+      sizeGB: 1
