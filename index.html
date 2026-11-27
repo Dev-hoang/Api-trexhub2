@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18"><title>TREXHUB Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<div id="login" class="login-wrap"><form id="loginForm" class="login-card">
+  <div class="brand-mark">T</div><p class="eyebrow">BOSS SERVER MANAGEMENT</p><h1>TREXHUB</h1><p class="muted">Đăng nhập bảng điều khiển</p>
+  <label>Tên đăng nhập<input name="username" autocomplete="username" required></label>
+  <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="primary wide">Đăng nhập <span>→</span></button><p id="loginError" class="error"></p>
+  <small>Chỉ tài khoản do Owner quản lý mới được truy cập.</small>
+</form></div>
+<div id="app" class="shell hidden">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark small">T</div><div><b>TREXHUB</b><small>CONTROL CENTER</small></div></div>
+  <div class="profile"><div class="avatar">TH</div><div><b id="sideName">—</b><small id="sideRole">—</small></div></div>
+  <nav id="nav">
+    <button class="nav-item active" data-tab="overview">▦ <span>Tổng quan</span></button>
+    <button class="nav-item" data-tab="bosses">♜ <span>Boss Manager</span></button>
+    <button class="nav-item" data-tab="files">▤ <span>File Manager</span></button>
+    <button class="nav-item" data-tab="webhooks">⌁ <span>Webhook Manager</span></button>
+    <button class="nav-item" data-tab="users">♙ <span>User Manager</span></button>
+    <button class="nav-item owner-only" data-tab="admins">♧ <span>Admin Manager</span></button>
+    <button class="nav-item" data-tab="api">⌘ <span>API Manager</span></button>
+    <button class="nav-item" data-tab="storage">▣ <span>Private Storage</span></button>
+    <button class="nav-item" data-tab="logs">◷ <span>Activity Logs</span></button>
+    <button class="nav-item owner-only" data-tab="settings">⚙ <span>Settings</span></button>
+  </nav>
+  <button id="logout" class="logout">↪ Đăng xuất</button>
+</aside>
+<main class="main">
+  <header class="topbar"><div><p class="eyebrow">TREXHUB / CONTROL CENTER</p><h2 id="pageTitle">Tổng quan</h2></div><div class="top-right"><span class="status-dot"></span><span>Dashboard</span><span class="role-chip" id="roleChip">—</span></div></header>
+  <div id="notice" class="notice hidden"></div>
+  <section id="overview" class="panel active">
+    <div class="welcome"><div><p class="eyebrow">SYSTEM OVERVIEW</p><h1>Chào mừng trở lại.</h1><p class="muted">Theo dõi hệ thống TREXHUB từ một nơi.</p></div><div class="orb">TH</div></div>
+    <div class="stats">
+      <article class="stat"><span>NGƯỜI DÙNG</span><b id="statUsers">—</b><small>Tài khoản hệ thống</small></article>
+      <article class="stat"><span>ADMIN HOẠT ĐỘNG</span><b id="statAdmins">—</b><small>Được Owner cấp quyền</small></article>
+      <article class="stat"><span>TỆP ĐÃ LƯU</span><b id="statFiles">—</b><small>Persistent Storage</small></article>
+      <article class="stat"><span>BOSS</span><b id="statBosses">—</b><small>Danh sách quản lý</small></article>
+    </div>
+    <div class="grid-two"><article class="card"><div class="card-head"><h3>Hoạt động gần đây</h3><button class="text-btn" data-go="logs">Xem tất cả →</button></div><div id="recentLogs" class="table-wrap"></div></article>
+    <article class="card"><div class="card-head"><h3>Trạng thái API</h3><span class="pill">UPSTREAM</span></div><div id="apiSummary" class="api-summary">Đang kiểm tra…</div><button class="secondary" id="checkApi">Kiểm tra lại</button></article></div>
+  </section>
+  <section id="bosses" class="panel"><div class="section-head"><div><h3>Boss Manager</h3><p class="muted">Quản lý danh sách Boss trên Dashboard.</p></div></div><form id="bossForm" class="inline-form"><input name="name" placeholder="Tên Boss mới" required><button class="primary">+ Thêm Boss</button></form><div id="bossList" class="card list-card"></div></section>
+  <section id="files" class="panel"><div class="section-head"><div><h3>File Manager</h3><p class="muted">Upload từ thiết bị, phân loại và quản lý tệp.</p></div></div>
+    <form id="uploadForm" class="card upload-card"><div class="upload-icon">⇧</div><h3>Chọn tệp để tải lên</h3><p class="muted">Tối đa 10 tệp mỗi lần, 20 MB mỗi tệp.</p><input id="fileInput" type="file" name="files" multiple accept=".lua,.txt,.json,.zip,.png,.jpg,.jpeg,.webp,.cfg" required><select name="category"><option>Boss Scripts</option><option>Private Codes</option><option>Configurations</option><option>Webhook Configs</option><option>Other Files</option></select><button class="primary">Upload lên máy chủ</button><p id="uploadStatus" class="muted"></p></form>
+    <div class="card"><div class="card-head"><h3>Tệp đã tải lên</h3><button class="secondary" id="refreshFiles">Làm mới</button></div><div id="fileList" class="table-wrap"></div></div>
+  </section>
+  <section id="webhooks" class="panel"><div class="section-head"><div><h3>Webhook Manager</h3><p class="muted">Mỗi Boss có thể gắn một Discord Webhook riêng. URL được giữ kín ở máy chủ.</p></div></div>
+    <form id="webhookForm" class="card form-grid"><label>Boss<select name="bossId" id="webhookBoss"></select></label><label>Tên hiển thị<input name="label" placeholder="Ví dụ: Darkbeard alerts"></label><label class="span-two">Discord Webhook URL<input name="url" type="password" placeholder="https://discord.com/api/webhooks/..." required></label><button class="primary">Lưu Webhook</button></form><div id="webhookList" class="card list-card"></div>
+  </section>
+  <section id="users" class="panel"><div class="section-head"><div><h3>User Manager</h3><p class="muted">Danh sách tài khoản có quyền truy cập Dashboard.</p></div></div><div id="userList" class="card list-card"></div></section>
+  <section id="admins" class="panel owner-only"><div class="section-head"><div><h3>Admin Manager</h3><p class="muted">Owner tạo tài khoản Admin và chọn quyền cụ thể.</p></div></div>
+    <form id="adminForm" class="card form-grid"><label>Username<input name="username" minlength="3" maxlength="32" required></label><label>Mật khẩu tạm<input name="password" type="password" minlength="12" required></label><div class="span-two"><b>Phân quyền</b><div class="permissions">
+      <label><input type="checkbox" name="permissions" value="files.read" checked> Xem tệp</label><label><input type="checkbox" name="permissions" value="files.upload" checked> Upload tệp</label><label><input type="checkbox" name="permissions" value="files.delete"> Xóa tệp</label><label><input type="checkbox" name="permissions" value="boss.manage"> Quản lý Boss</label><label><input type="checkbox" name="permissions" value="webhooks.manage"> Quản lý Webhook</label><label><input type="checkbox" name="permissions" value="users.read"> Xem người dùng</label><label><input type="checkbox" name="permissions" value="logs.read"> Xem nhật ký</label>
+    </div></div><button class="primary">+ Tạo Admin</button></form><div id="adminList" class="card list-card"></div>
+  </section>
+  <section id="api" class="panel"><div class="section-head"><div><h3>API Manager</h3><p class="muted">Theo dõi kết nối tới API TREXHUB đang sử dụng.</p></div></div><div class="card api-card"><div class="api-line"><span class="muted">API Base URL</span><b>https://bloxfruit-boss-api-hi67.onrender.com</b></div><div class="api-line"><span class="muted">Kết nối trang chủ</span><b id="apiState">Chưa kiểm tra</b></div><div class="api-line"><span class="muted">API Key</span><b>Được giữ ở biến môi trường backend</b></div><p class="muted">Trang chủ hiện xác nhận dịch vụ TREXHUB và trang đăng nhập/đăng ký. Các endpoint riêng để đọc/ghi Boss, Webhook và Private Code chưa được tài liệu hóa trong thông tin đã kiểm tra; Dashboard chưa tự ý gửi lệnh ghi tới endpoint chưa xác minh.</p><button class="primary" id="checkApi2">Kiểm tra API</button></div></section>
+  <section id="storage" class="panel"><div class="section-head"><div><h3>Private Storage</h3><p class="muted">Thông tin lưu trữ trên Render Persistent Disk.</p></div></div><div class="grid-two"><article class="card"><span class="eyebrow">STORAGE LOCATION</span><h3>/var/data/uploads</h3><p class="muted">Tệp upload được lưu trong ổ đĩa gắn với dịch vụ Render; metadata và phiên đăng nhập cũng được lưu bền vững.</p></article><article class="card"><span class="eyebrow">UPLOAD POLICY</span><h3>20 MB / tệp</h3><p class="muted">Cho phép LUA, TXT, JSON, ZIP, ảnh và CFG. Tệp không được thực thi trên máy chủ.</p></article></div><div class="card"><h3>Ghi chú vận hành</h3><p class="muted">Persistent Disk cần gói Render hỗ trợ Disk. Khi deploy, mount path phải là /var/data. Sao lưu dữ liệu định kỳ; xóa dịch vụ hoặc ổ đĩa có thể làm mất dữ liệu.</p></div></section>
+  <section id="logs" class="panel"><div class="section-head"><div><h3>Activity Logs</h3><p class="muted">Nhật ký đăng nhập và thay đổi trong Dashboard.</p></div><button id="refreshLogs" class="secondary">Làm mới</button></div><div id="logList" class="card list-card"></div></section>
+  <section id="settings" class="panel owner-only"><div class="section-head"><div><h3>Settings</h3><p class="muted">Cấu hình môi trường và vận hành.</p></div></div><div class="card"><h3>Biến môi trường Render</h3><ul class="settings-list"><li><code>OWNER_USERNAME</code> – tài khoản Owner ban đầu</li><li><code>OWNER_PASSWORD</code> – mật khẩu Owner mạnh</li><li><code>SESSION_SECRET</code> – chuỗi ngẫu nhiên tối thiểu 32 ký tự</li><li><code>DATA_DIR</code> – /var/data</li><li><code>TREXHUB_API_KEY</code> – API key phía máy chủ, nếu upstream yêu cầu</li></ul><p class="muted">Không nhập bí mật vào mã frontend hoặc commit tệp .env lên GitHub.</p></div></section>
+</main></div>
+<div id="toast" class="toast"></div><script src="/app.js" defer></script></body></html>
